@@ -66,13 +66,8 @@ import profile from "../../assets/profile.webp"
 </section>
 </Design>
 
-<script>
-  const bio = document.querySelector("#bio") as HTMLDetailsElement
-  document.querySelector('a[href="#bio"]')?.addEventListener("click", () => (bio.open = true))
-</script>
-
 <style>
-  .lede { text-align: center; padding: 8px var(--gutter) 28px; }
+  .lede { text-align: center; padding: 32px var(--gutter) 28px; }
   .lede :global(.thread) { width: min(100%, 320px); margin: 0 auto 12px; }
   h1 { font-size: clamp(1.9rem, 4vw, 3rem); }
   details { max-width: 40em; margin: 18px auto 0; scroll-margin-top: 16px; }
