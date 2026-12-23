@@ -26,7 +26,7 @@ import "@fontsource/lora/400-italic.css"
   </figure>
 </div>
 
-<dialog id="story">
+<dialog id="her-story">
   <form method="dialog"><button>Close</button></form>
   <div class="blurbs">
       <p>Thank you for taking the time to visit. I present to you my labour of love, a hobby which brings out my creative best and simultaneously helps me relax after a long day at work. Fill your senses with <a href="#collection">highlights of my work</a>, read the <a href="#story-text">juicy bits about how it all started</a> or leave me with a <a href="#comments">word of encouragement</a>.</p>
@@ -81,7 +81,7 @@ import "@fontsource/lora/400-italic.css"
 </Design>
 
 <script>
-  const story = document.querySelector("#story") as HTMLDialogElement
+  const story = document.querySelector("#her-story") as HTMLDialogElement
   document.querySelector(".open-story")?.addEventListener("click", () => story.showModal())
   story.addEventListener("click", event => {
     const link = (event.target as Element).closest("a")
