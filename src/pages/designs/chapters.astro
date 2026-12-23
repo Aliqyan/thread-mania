@@ -1,0 +1,68 @@
+---
+import { Image } from "astro:assets"
+import Design from "../../layouts/Design.astro"
+import profile from "../../assets/profile.webp"
+import img0 from "../../assets/pieces/roses-are-red.png"
+import img2 from "../../assets/pieces/summer-blossoms.webp"
+import img3 from "../../assets/pieces/picture-perfect.png"
+import img4 from "../../assets/pieces/beauty-by-design.png"
+---
+<Design name="Chapters">
+
+<section class="intro">
+  <figure class="snap">
+    <Image src={profile} width={319} alt="Muba Tapia, smiling, with a small flower painted on one cheek" loading="eager" />
+    <figcaption>Muba</figcaption>
+  </figure>
+  <div>
+    <h1>Hello, I’m Muba.</h1>
+    <p>Thank you for taking the time to visit. I present to you my labour of love, a hobby which brings out my creative best and simultaneously helps me relax after a long day at work.</p>
+    <p class="go"><a href="#bio">How it all started</a> · <a href="#collection">See the collection</a></p>
+  </div>
+</section>
+<section class="chapters" id="bio">
+  <ol>
+    <li>
+      <div class="words"><p class="kick">Middle school</p><h2>Where it began</h2><p>I was taught the basics of sewing, cross stitch, crochet and knitting in middle school, but never really put that to practical use except for the occasional repair of rips and tears in clothing, fixing fallen buttons or re do the trouser hems.</p></div>
+      <div class="art"><a href="#roses-are-red" data-open="roses-are-red"><Image src={img0} widths={[400, 800]} sizes="(max-width: 760px) 80vw, 360px" alt="Roses are Red, framed" /></a></div>
+    </li>
+    <li>
+      <div class="words"><p class="kick">The operating room</p><h2>A different kind of stitch</h2><p>Subsequently, for the better part of my life, my tryst with the needle and thread had more to do with placing surgical sutures on human tissues in the setting of the OR and I took great efforts to ensure my patients had the least conspicuous surgical scar that blended with the surrounding skin tone and texture.</p></div>
+      <div class="art"></div>
+    </li>
+    <li>
+      <div class="words"><p class="kick">Exam season</p><h2>A welcome distraction</h2><p>12 years ago, whilst preparing for the Canadian Medical Licensing Board exams, cross stitch canvasses provided the much needed distraction from the routine of reading medical text books and attempting mock exams. That marked the start of my midlife passion of needle art.</p></div>
+      <div class="art"><a href="#summer-blossoms" data-open="summer-blossoms"><Image src={img2} widths={[400, 800]} sizes="(max-width: 760px) 80vw, 360px" alt="Summer Blossoms, framed" /></a></div>
+    </li>
+    <li>
+      <div class="words"><p class="kick">At the frame</p><h2>Learning, then experimenting</h2><p>My first few canvases were traditional cross stitch using DMC/Anchor cotton floss on a 14 or 18 count canvas. I worked on getting the tension right for an even finish as I played with extensive palette of colours. As my confidence grew, I continued experimenting with different stitches, threads and finally moving on to using beads and ribbons to add texture to the final product. For most of my creative works, I have used the floral theme as it provided endless possibilities to work with form, colours and textures.</p></div>
+      <div class="art"><a href="#picture-perfect" data-open="picture-perfect"><Image src={img3} widths={[400, 800]} sizes="(max-width: 760px) 80vw, 360px" alt="Picture Perfect, framed" /></a></div>
+    </li>
+    <li>
+      <div class="words"><p class="kick">Today</p><h2>From distraction to passion</h2><p>What started as a distraction has now became a passion. From conceptualization and execution to the finished final canvas averages anywhere from 4-6 months. Needle art provides me the much needed relaxation and helps me unwind after a physically long and a mentally exhausting day at work. It helps channel my creative streak, giving an expressive medium to the artist within me.</p>
+<p>So far, I have shared my completed needle art with just a few friends. I have never had any public display of my work. This website is an attempt to widely share my passion with friends and family around the world. I invite you to browse through each of my completed pieces of art. You can expand on the pictures to appreciate the intricacies of the stitches used. And then, I request you to <a href="#comments">leave your reviews</a>, your honest suggestions to help me improve upon my work. Thank you so much for your valuable time.</p>
+<p>Finally, I’d also like to thank my son Aliqyan for putting together this website. It took a little cajoling to nudge him into action, but he rose to the task and delivered much more.</p></div>
+      <div class="art"><a href="#beauty-by-design" data-open="beauty-by-design"><Image src={img4} widths={[400, 800]} sizes="(max-width: 760px) 80vw, 360px" alt="Beauty by Design, framed" /></a></div>
+    </li>
+  </ol>
+</section>
+</Design>
+
+<style>
+
+  .intro { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: clamp(32px, 7vw, 110px); padding: clamp(48px, 8vw, 110px) var(--gutter); }
+  .intro > div { max-width: 30em; }
+  h1 { font-size: clamp(2.6rem, 5.5vw, 4.6rem); }
+  .intro p { font-size: 1.3rem; }
+  .snap { background: #fff; padding: 14px 14px 10px; rotate: -3deg; box-shadow: 0 18px 30px -14px rgb(40 25 20 / 0.45); text-align: center; font: italic 1.3rem var(--display); }
+  .snap :global(img) { width: 260px; }
+  ol { list-style: none; margin: 0 auto; padding: 0 var(--gutter) 80px; max-width: 1100px; }
+  li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); gap: clamp(24px, 6vw, 90px); align-items: center; padding: 56px 0; border-top: 1px dashed var(--floss); }
+  li:nth-child(even) .words { order: 2; }
+  li:nth-child(even) { grid-template-columns: minmax(0, 360px) minmax(0, 1fr); }
+  h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); }
+  .kick { margin: 0 0 4px; font-style: italic; color: var(--floss); }
+  .art :global(img) { width: auto; max-height: 440px; margin: 0 auto; box-shadow: 0 22px 34px -18px rgb(40 25 20 / 0.55); }
+  @media (max-width: 760px) { li, li:nth-child(even) { grid-template-columns: minmax(0, 1fr); } li:nth-child(even) .words { order: 0; } .art:empty { display: none; } }
+
+</style>

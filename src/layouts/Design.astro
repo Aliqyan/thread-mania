@@ -1,0 +1,47 @@
+---
+import "@fontsource/gilda-display"
+import "@fontsource-variable/newsreader"
+import "@fontsource-variable/newsreader/wght-italic.css"
+import "../styles/global.css"
+import Collection from "../components/Collection.astro"
+import Comments from "../components/Comments.astro"
+const { name } = Astro.props
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/")
+---
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="robots" content="noindex" />
+    <title>{name} design · Mubarakah's Needlework</title>
+  </head>
+  <body>
+    <header class="bar">
+      <a class="name" href={`${base}designs/${name.toLowerCase()}/`}>Mubarakah Tapia</a>
+      <nav aria-label="Main">
+        <a href="#bio">My story</a>
+        <a href="#collection">Collection</a>
+        <a href="#comments">Comments</a>
+      </nav>
+    </header>
+    <main>
+      <slot />
+      <section id="collection">
+        <div class="head"><h2>Collection</h2><p>Open any piece, then click or pinch to zoom in to the stitches.</p></div>
+        <Collection />
+      </section>
+      <section id="comments">
+        <h2>Comments</h2>
+        <Comments />
+        <p class="rights">© Mubarakah Tapia. All rights reserved.</p>
+      </section>
+    </main>
+  </body>
+</html>
+
+<style is:global>
+  .bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 28px; padding: 20px var(--gutter); }
+  .bar a { color: inherit; text-decoration: none; padding-block: 8px; }
+  .bar a:hover { color: var(--floss); }
+</style>
