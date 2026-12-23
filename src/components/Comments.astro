@@ -1,0 +1,33 @@
+---
+// These identifiers match the original site, so existing comments carry over.
+---
+<div id="disqus_thread"><p>Loading comments…</p></div>
+<noscript><p>Turn on JavaScript to read and leave comments.</p></noscript>
+
+<script>
+  const thread = document.querySelector("#disqus_thread")
+
+  window.disqus_config = function () {
+    this.page.url = "https://aliqyan.github.io/thread-mania"
+    this.page.identifier = "thread_mania_main"
+    this.page.title = "thread_mania"
+  }
+
+  const load = () => {
+    const script = document.createElement("script")
+    script.src = "https://threadmania.disqus.com/embed.js"
+    script.dataset.timestamp = String(Date.now())
+    script.onerror = () => {
+      thread.textContent =
+        "The comments couldn't load. An ad or tracker blocker may be stopping Disqus; allow it for this page and reload."
+    }
+    document.body.append(script)
+  }
+
+  // Disqus is heavy, so fetch it only when someone is getting close to it.
+  new IntersectionObserver((entries, observer) => {
+    if (!entries.some(entry => entry.isIntersecting)) return
+    observer.disconnect()
+    load()
+  }, { rootMargin: "600px" }).observe(thread)
+</script>

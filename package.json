@@ -1,57 +1,25 @@
 {
-  "name": "gatsby-starter-hello-world",
+  "name": "thread-mania",
   "private": true,
-  "description": "A simplified bare-bones starter for Gatsby",
-  "version": "0.1.0",
-  "license": "0BSD",
+  "description": "Mubarakah Tapia's needlework portfolio",
+  "version": "2.0.0",
+  "type": "module",
   "scripts": {
-    "build": "gatsby build",
-    "develop": "gatsby develop",
-    "format": "prettier --write \"**/*.{js,jsx,ts,tsx,json,md}\"",
-    "start": "npm run develop",
-    "serve": "gatsby serve",
-    "clean": "gatsby clean",
-    "test": "echo \"Write tests! -> https://gatsby.dev/unit-testing\" && exit 1",
-    "deploy": "gatsby build --prefix-paths && gh-pages -d public"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "format": "prettier --write \"**/*.{js,json,md,css}\"",
+    "deploy": "astro build && gh-pages -d dist"
   },
   "dependencies": {
-    "@fortawesome/fontawesome-svg-core": "^1.2.32",
-    "@fortawesome/free-solid-svg-icons": "^5.15.1",
-    "@fortawesome/react-fontawesome": "^0.1.14",
-    "@reach/dialog": "^0.12.1",
-    "bootstrap": "^4.5.3",
-    "gatsby": "^2.29.1",
-    "gatsby-background-image": "^1.3.1",
-    "gatsby-image": "^2.8.0",
-    "gatsby-plugin-better-jss": "^1.0.3",
-    "gatsby-plugin-disqus": "^1.2.2",
-    "gatsby-plugin-fontawesome-css": "^1.0.0",
-    "gatsby-plugin-google-fonts": "^1.0.1",
-    "gatsby-plugin-jss": "^2.7.0",
-    "gatsby-plugin-prefetch-google-fonts": "^1.4.3",
-    "gatsby-plugin-react-svg": "^3.0.0",
-    "gatsby-plugin-sharp": "^2.11.1",
-    "gatsby-source-filesystem": "^2.8.0",
-    "gatsby-transformer-sharp": "^2.9.0",
-    "lodash": "^4.17.20",
-    "particles.js": "^2.0.0",
-    "react": "^16.12.0",
-    "react-bnb-gallery": "^1.4.4",
-    "react-bootstrap": "^1.4.0",
-    "react-dom": "^16.12.0",
-    "react-jss": "^10.5.0",
-    "react-particles-js": "^3.4.1",
-    "sharp": "^0.26.3"
+    "@fontsource-variable/newsreader": "^5.3.1",
+    "@fontsource/gilda-display": "^5.3.1",
+    "astro": "^7.5.3",
+    "photoswipe": "^5.4.4",
+    "sharp": "^0.35.6"
   },
   "devDependencies": {
-    "gh-pages": "^3.1.0",
-    "prettier": "2.1.2"
-  },
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/gatsbyjs/gatsby-starter-hello-world"
-  },
-  "bugs": {
-    "url": "https://github.com/gatsbyjs/gatsby/issues"
+    "gh-pages": "^6.3.0",
+    "prettier": "^3.10.3"
   }
 }

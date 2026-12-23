@@ -1,0 +1,152 @@
+---
+import { Image, getImage } from "astro:assets"
+import "@fontsource/gilda-display"
+import "@fontsource-variable/newsreader"
+import "@fontsource-variable/newsreader/wght-italic.css"
+import "../styles/global.css"
+import Thread from "../components/Thread.astro"
+import Collection from "../components/Collection.astro"
+import Comments from "../components/Comments.astro"
+import hero from "../assets/details/hero.jpg"
+import profile from "../assets/profile.webp"
+import first from "../assets/pieces/summer-blossoms.webp"
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/")
+const pageUrl = new URL(base, Astro.site)
+const share = await getImage({ src: hero, width: 1190, format: "jpg" })
+const description =
+  "Needle art by Mubarakah (Muba) Tapia: flowers, hearts and landscapes in floss, ribbon and beads. Zoom in to see every stitch."
+---
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Mubarakah's Needlework</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={pageUrl} />
+    <link rel="icon" type="image/png" href={`${base}favicon.png`} />
+    <meta property="og:title" content="Mubarakah's Needlework" />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:image" content={new URL(share.src, Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="skip" href="#collection">Skip to the collection</a>
+    <div class="opening">
+      <header>
+        <a class="name" href={base}>Mubarakah Tapia</a>
+        <nav aria-label="Main">
+          <a href="#collection">Collection</a>
+          <a href="#story">My story</a>
+          <a href="#comments">Comments</a>
+        </nav>
+      </header>
+      <div class="title">
+        <Thread />
+        <h1>Living life one stitch at a time</h1>
+        <p>Needle art by Mubarakah (Muba) Tapia</p>
+      </div>
+      <figure>
+        <Image
+          src={hero}
+          widths={[600, 900, 1190]}
+          sizes="(max-width: 860px) 100vw, 54vw"
+          alt="Close-up of purple, pink and crimson ribbon flowers with bead centres"
+          loading="eager"
+          fetchpriority="high"
+        />
+        <figcaption><a href="#picture-perfect" data-open="picture-perfect">Detail from Picture Perfect</a></figcaption>
+      </figure>
+    </div>
+
+    <main>
+      <section class="hello">
+        <Image src={profile} width={319} alt="Muba Tapia, smiling, with a small flower painted on one cheek" />
+        <div>
+          <h2>Hello,</h2>
+          <p>
+            Thank you for taking the time to visit. I present to you my labour of love, a hobby which
+            brings out my creative best and simultaneously helps me relax after a long day at work.
+            Fill your senses with <a href="#collection">highlights of my work</a>, read the{" "}
+            <a href="#story">juicy bits about how it all started</a> or leave me with a{" "}
+            <a href="#comments">word of encouragement</a>.
+          </p>
+          <p class="sign">Enjoy, Muba</p>
+        </div>
+      </section>
+
+      <section id="collection">
+        <div class="head">
+          <h2>Collection</h2>
+          <p>Open any piece, then click or pinch to zoom in to the stitches.</p>
+        </div>
+        <Collection />
+      </section>
+
+      <section id="story">
+        <h2>How it all started</h2>
+        <div class="prose">
+          <p>
+            I was taught the basics of sewing, cross stitch, crochet and knitting in middle school, but
+            never really put that to practical use except for the occasional repair of rips and tears in
+            clothing, fixing fallen buttons or re do the trouser hems.
+          </p>
+          <p>
+            Subsequently, for the better part of my life, my tryst with the needle and thread had more
+            to do with placing surgical sutures on human tissues in the setting of the OR and I took
+            great efforts to ensure my patients had the least conspicuous surgical scar that blended
+            with the surrounding skin tone and texture.
+          </p>
+          <p>
+            12 years ago, whilst preparing for the Canadian Medical Licensing Board exams, cross stitch
+            canvasses provided the much needed distraction from the routine of reading medical text
+            books and attempting mock exams. That marked the start of my midlife passion of needle art.
+          </p>
+          <p>
+            My first few canvases were traditional cross stitch using DMC/Anchor cotton floss on a 14
+            or 18 count canvas. I worked on getting the tension right for an even finish as I played
+            with extensive palette of colours. As my confidence grew, I continued experimenting with
+            different stitches, threads and finally moving on to using beads and ribbons to add texture
+            to the final product. For most of my creative works, I have used the floral theme as it
+            provided endless possibilities to work with form, colours and textures.
+          </p>
+          <p>
+            What started as a distraction has now became a passion. From conceptualization and execution
+            to the finished final canvas averages anywhere from 4-6 months. Needle art provides me the
+            much needed relaxation and helps me unwind after a physically long and a mentally exhausting
+            day at work. It helps channel my creative streak, giving an expressive medium to the artist
+            within me.
+          </p>
+          <p>
+            So far, I have shared my completed needle art with just a few friends. I have never had any
+            public display of my work. This website is an attempt to widely share my passion with friends
+            and family around the world. I invite you to browse through each of my completed pieces of
+            art. You can expand on the pictures to appreciate the intricacies of the stitches used. And
+            then, I request you to <a href="#comments">leave your reviews</a>, your honest suggestions
+            to help me improve upon my work. Thank you so much for your valuable time.
+          </p>
+          <p>
+            Finally, I’d also like to thank my son Aliqyan for putting together this website. It took a
+            little cajoling to nudge him into action, but he rose to the task and delivered much more.
+          </p>
+        </div>
+        <figure>
+          <a href="#summer-blossoms" data-open="summer-blossoms">
+            <Image src={first} width={502} alt="Summer Blossoms, a framed arrangement of yellow daisies and red poppies" />
+          </a>
+          <figcaption>Summer Blossoms, my first canvas</figcaption>
+        </figure>
+      </section>
+
+      <section id="comments">
+        <h2>Comments</h2>
+        <Comments />
+      </section>
+    </main>
+
+    <footer>© Mubarakah Tapia. All rights reserved.</footer>
+  </body>
+</html>

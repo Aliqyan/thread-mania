@@ -1,0 +1,95 @@
+---
+import { getImage } from "astro:assets"
+import data from "../data/pieces.json"
+
+const files = import.meta.glob("../assets/pieces/*.{png,webp}", { eager: true })
+const sources = Object.fromEntries(
+  Object.entries(files).map(([path, file]) => [path.match(/([^/]+)\.\w+$/)[1], file.default])
+)
+
+const pieces = await Promise.all(
+  data.map(async piece => {
+    const src = sources[piece.slug]
+    if (!src) throw new Error(`No image in src/assets/pieces for "${piece.slug}"`)
+    const widths = [400, 800, 1200].filter(w => w < src.width)
+    const wall = await getImage({ src, widths, width: Math.min(800, src.width), format: "webp", quality: 78 })
+    // The full-size version is what makes zooming in to the stitches worthwhile.
+    const full = await getImage({ src, width: src.width, format: "webp", quality: 82 })
+    return { ...piece, src, wall, full, ratio: src.width / src.height }
+  })
+)
+---
+<ul class="wall" id="wall">
+  {pieces.map(({ slug, title, caption, alt, src, wall, full, ratio }) => (
+    <li id={slug} style={`--ratio:${ratio.toFixed(4)}`}>
+      <a href={full.src} data-pswp-width={src.width} data-pswp-height={src.height}>
+        <img
+          src={wall.src}
+          srcset={wall.srcSet.attribute}
+          sizes={`(max-width: 640px) 88vw, ${Math.round(ratio * 400)}px`}
+          width={src.width}
+          height={src.height}
+          alt={alt}
+          loading="lazy"
+          decoding="async"
+        />
+      </a>
+      <h3>{title}</h3>
+      <p>{caption}</p>
+    </li>
+  ))}
+</ul>
+
+<script>
+  import PhotoSwipeLightbox from "photoswipe/lightbox"
+  import "photoswipe/style.css"
+
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches
+  const lightbox = new PhotoSwipeLightbox({
+    gallery: "#wall",
+    children: "li > a",
+    pswpModule: () => import("photoswipe"),
+    bgOpacity: 1,
+    showHideAnimationType: reduced ? "none" : "zoom",
+    // Leave room for the caption under the picture.
+    paddingFn: viewport => ({ top: 60, bottom: viewport.x < 640 ? 150 : 120, left: 16, right: 16 }),
+    secondaryZoomLevel: zoom => Math.max(1, zoom.fit * 2),
+    maxZoomLevel: zoom => Math.max(2, zoom.fit * 3),
+    zoomTitle: "Zoom in to the stitches",
+    closeTitle: "Close",
+    arrowPrevTitle: "Previous piece",
+    arrowNextTitle: "Next piece",
+  })
+
+  lightbox.on("uiRegister", () => {
+    lightbox.pswp.ui.registerElement({
+      name: "caption",
+      order: 9,
+      isButton: false,
+      appendTo: "root",
+      onInit: (el, pswp) => {
+        el.setAttribute("aria-live", "polite")
+        pswp.on("change", () => {
+          const item = pswp.currSlide.data.element.closest("li")
+          const title = document.createElement("strong")
+          title.textContent = item.querySelector("h3").textContent
+          const text = document.createElement("span")
+          text.textContent = item.querySelector("p").textContent
+          el.replaceChildren(title, text)
+        })
+      },
+    })
+  })
+  lightbox.init()
+
+  // "Detail from Picture Perfect" and similar links open the piece itself.
+  for (const link of document.querySelectorAll("[data-open]")) {
+    link.addEventListener("click", event => {
+      event.preventDefault()
+      const items = [...document.querySelectorAll("#wall > li")]
+      lightbox.loadAndOpen(items.findIndex(li => li.id === link.dataset.open), {
+        gallery: document.querySelector("#wall"),
+      })
+    })
+  }
+</script>
