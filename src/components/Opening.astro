@@ -1,6 +1,6 @@
 ---
 // The first screen: the lady from The Floral Gown, cut out of the piece, beside the logo,
-// slogan and Muba's story. On phones the words come first and the lady rises from below.
+// slogan and Muba's story.
 import { Image } from "astro:assets"
 import Thread from "./Thread.astro"
 import Story from "./Story.astro"
@@ -9,7 +9,7 @@ import gown from "../assets/details/gown.webp"
 <section class="opening">
   <div class="words">
     <Thread />
-    <h1>Living life one <br />stitch at a time</h1>
+    <h1>Living life <br class="phone" />one <br class="wide" />stitch <br class="phone" />at a time</h1>
     <Story />
     <a class="down" href="#collection" aria-label="See the needlework"><span></span></a>
   </div>
@@ -31,15 +31,21 @@ import gown from "../assets/details/gown.webp"
   .down span { margin-top: -8px; width: 18px; height: 18px; border: solid; border-width: 0 2px 2px 0; rotate: 45deg; }
   @media (prefers-reduced-motion: no-preference) { .down span { animation: nod 2.4s ease-in-out infinite; } }
   @keyframes nod { 50% { translate: 0 7px; } }
-  /* Phones: words first, then the needlework at full width, running off the bottom of the screen. */
+  /* Phones: the same picture as on wide screens, with the lady running off the left edge.
+     --u is the unit everything scales by, so she and the words always line up. */
   @media (max-width: 760px) {
-    .opening { --tall: min(148vw, 90svh); position: relative; display: flex; flex-direction: column; padding: 0; overflow: clip; }
-    .words { position: static; padding: 28px 24px 0; }
-    .words > :global(.thread) { width: 130px; margin: 0; }
-    h1 { margin-top: 4px; font-size: min(9.4vw, 2.6rem); line-height: 1.7; }
-    .words > :global(.story) { margin: 6px 0 0; }
-    .her { order: 1; position: relative; flex: 1; align-self: stretch; height: auto; min-height: 300px; padding: 0; }
-    .her :global(.art) { position: absolute; top: 14px; left: 50%; translate: -50% 0; }
-    .down { position: absolute; z-index: 1; bottom: 14px; left: 50%; translate: -50% 0; border-radius: 50%; background: var(--paper); }
+    .opening { --u: min(1vw, 0.56svh); --top: calc(49svh - 52 * var(--u)); position: relative; display: block; padding: 0; overflow: clip; }
+    .her { position: absolute; top: var(--top); left: calc(53vw - 72 * var(--u)); height: auto; padding: 0; }
+    .her :global(.art) { height: calc(104 * var(--u)); }
+    .words { display: block; padding: calc(var(--top) + 12 * var(--u)) 0 90px 55vw; }
+    .words > :global(.thread) { width: calc(34 * var(--u)); margin: 0 0 calc(2.5 * var(--u)); }
+    h1 { margin-left: -4px; font-size: calc(7.3 * var(--u)); line-height: 1.8; }
+    .words > :global(.story) { margin: calc(4 * var(--u)) 0 0; }
+    .down { position: absolute; bottom: 14px; left: 50%; translate: -50% 0; }
+  }
+  .phone { display: none; }
+  @media (max-width: 760px) {
+    .phone { display: inline; }
+    .wide { display: none; }
   }
 </style>
