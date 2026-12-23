@@ -9,6 +9,7 @@ import profile from "../assets/profile.webp"
     <span class="label">Read my&nbsp;story</span>
   </summary>
   <div class="blurbs">
+    <Image class="portrait" src={profile} width={319} alt="Muba" />
       <p>Thank you for taking the time to visit. I present to you my labour of love, a hobby which brings out my creative best and simultaneously helps me relax after a long day at work. Fill your senses with <a href="#collection">highlights of my work</a>, read the <a href="#story">juicy bits about how it all started</a> or leave me with a <a href="#comments">word of encouragement</a>.</p>
       <p class="sign">Enjoy, Muba</p>
       <h2 id="story">How it all started</h2>
@@ -82,6 +83,7 @@ import profile from "../assets/profile.webp"
   .story summary::-webkit-details-marker { display: none; }
   /* before the title, so she looks at the needlework */
   .story .mini { flex: none; width: clamp(76px, 8vw, 104px); border-radius: 50%; }
+  .story .portrait { display: none; }
   .story .label { font: italic 1.4rem/1.3 "Libre Baskerville", Georgia, serif; white-space: nowrap; }
   .story summary:hover { color: #6f1537; }
   .blurbs { padding-top: 12px; text-align: left; }
@@ -91,9 +93,11 @@ import profile from "../assets/profile.webp"
   @media (max-width: 760px) {
     /* The title sits in the narrow column beside the lady; the story opens below her at full width. */
     .story { max-width: none; }
-    .story summary { gap: 10px; }
-    .story .mini { width: calc(16 * var(--u)); }
-    .story .label { font-size: max(1rem, calc(4.7 * var(--u))); line-height: 1.4; white-space: normal; }
-    .blurbs { width: calc(100vw - 48px); margin-left: calc(24px - 55vw); padding-top: calc(11 * var(--u) + 24px); }
+    .story summary { min-height: calc(12 * var(--u)); }
+    /* Her photo waits inside the story, on the right so she looks at the words. */
+    .story .mini { display: none; }
+    .story .portrait { display: block; float: right; width: 124px; margin: 4px 0 10px 16px; border-radius: 50%; shape-outside: circle(); }
+    .story .label { font-size: max(1.1rem, calc(5.4 * var(--u))); }
+    .blurbs { width: calc(100vw - 48px); margin-left: calc(24px - 55vw); padding-top: calc(15 * var(--u) + 24px); }
   }
 </style>
