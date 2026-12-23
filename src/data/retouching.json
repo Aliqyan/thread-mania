@@ -1,0 +1,48 @@
+{
+  "about": "Photos in src/assets/pieces that were digitally edited after import. Add an entry for every new edit, and remove it if the photo is replaced by a new one. Pieces not listed have had no retouching. Untouched versions of the listed photos are in git at commit 1f5c6f7: git show 1f5c6f7:src/assets/pieces/<file>",
+  "pieces": [
+    {
+      "file": "raining-hearts.jpg",
+      "edits": [{ "type": "glare removal", "detail": "One reflection by the inner edge of the frame, lower left, covered with a copy of a nearby patch." }]
+    },
+    {
+      "file": "the-floral-gown.jpg",
+      "edits": [{ "type": "glare removal", "detail": "One reflection on the mat, lower right." }]
+    },
+    {
+      "file": "purple-posies.jpg",
+      "edits": [{ "type": "glare removal", "detail": "One reflection on the mat, lower right." }]
+    },
+    {
+      "file": "patchwork-garden.jpg",
+      "edits": [{ "type": "glare removal", "detail": "Two reflections, one in each bottom corner." }]
+    },
+    {
+      "file": "riverside-village.jpg",
+      "edits": [{ "type": "glare removal", "detail": "One reflection on the artwork, bottom right in the water. Some gems there are copied from nearby." }]
+    },
+    {
+      "file": "glass-bowl-bouquet.jpg",
+      "edits": [{ "type": "glare removal", "detail": "Three small dots along the top." }],
+      "stillNeeded": "New photo: a wide reflection still runs across the flowers."
+    },
+    {
+      "file": "patchwork-bloom.jpg",
+      "edits": [
+        { "type": "glare removal", "detail": "Reflection on the artwork, lower right. Some stitches there are copied from nearby." },
+        { "type": "unwrap", "detail": "Plastic wrap and corner protectors removed. Artwork straightened; its four hidden corners filled with copied checks. Frame and mat rebuilt digitally." }
+      ],
+      "stillNeeded": "New photo without the wrap."
+    },
+    {
+      "file": "golden-orchids.jpg",
+      "edits": [{ "type": "unwrap", "detail": "Plastic wrap and corner protectors removed. Artwork straightened. Frame and mat rebuilt digitally; the frame is now a plain rectangle." }],
+      "stillNeeded": "New photo without the wrap."
+    },
+    {
+      "file": "white-peacock.jpg",
+      "edits": [{ "type": "unwrap", "detail": "Plastic wrap and corner protectors removed. Artwork straightened. Frame and mat rebuilt digitally; the frame is now a plain rectangle." }],
+      "stillNeeded": "New photo without the wrap."
+    }
+  ]
+}
