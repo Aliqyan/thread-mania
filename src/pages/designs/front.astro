@@ -3,6 +3,9 @@ import { Image } from "astro:assets"
 import Design from "../../layouts/Design.astro"
 import Thread from "../../components/Thread.astro"
 import profile from "../../assets/profile.webp"
+import "@fontsource/playfair-display"
+import "@fontsource/lora"
+import "@fontsource/lora/400-italic.css"
 ---
 <Design name="Front">
 <section class="lede">
@@ -68,7 +71,7 @@ import profile from "../../assets/profile.webp"
 
 <style>
   .lede { text-align: center; padding: 32px var(--gutter) 28px; }
-  .lede :global(.thread) { width: min(100%, 320px); margin: 0 auto 12px; }
+  .lede :global(.thread) { width: min(100%, 200px); margin: 0 auto 8px; }
   h1 { font-size: clamp(1.9rem, 4vw, 3rem); }
   details { max-width: 40em; margin: 18px auto 0; scroll-margin-top: 16px; }
   summary { display: inline-flex; align-items: center; gap: 14px; cursor: pointer; list-style: none; text-align: left; padding: 8px 22px 8px 8px; border: 1px solid #d9d4ca; border-radius: 99px; background: var(--lit); line-height: 1.3; }
@@ -84,4 +87,9 @@ import profile from "../../assets/profile.webp"
   .sign { font-style: italic; }
   :global(#collection) { padding-top: 32px !important; }
   :global(#collection .head) { display: none; }
+</style>
+
+<style is:global>
+  html:root { --display: "Playfair Display", Georgia, serif; }
+  html body, html .pswp { font-family: "Lora", Georgia, serif; }
 </style>
