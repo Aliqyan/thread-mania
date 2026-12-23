@@ -45,7 +45,6 @@ const pieces = await Promise.all(
   import "photoswipe/style.css"
 
   const wall = document.querySelector("#wall")
-  const pieces = [...wall.children]
   let columns, column, gap, hook, heights
 
   // Each frame goes on the shortest column, so there are never any rows.
@@ -64,34 +63,11 @@ const pieces = await Promise.all(
     wall.classList.add("placed")
     const style = getComputedStyle(wall)
     gap = parseFloat(style.columnGap)
-    hook = parseFloat(getComputedStyle(pieces[0]).paddingTop)
+    hook = parseFloat(getComputedStyle(wall.children[0]).paddingTop)
     column = (width - gap * (columns - 1)) / columns
     // Start the columns at different heights, as frames on a real wall would be.
     heights = [0, 0.3, 0.12, 0.42].slice(0, columns).map(share => share * column)
     for (const item of wall.children) place(item)
-  }
-
-  // Hang the whole collection again, shuffled, each time the end comes near.
-  const hangMore = () => {
-    const order = [...pieces.keys()]
-    for (let i = order.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1))
-      ;[order[i], order[j]] = [order[j], order[i]]
-    }
-    for (const index of order) {
-      const copy = pieces[index].cloneNode(true)
-      copy.removeAttribute("id")
-      copy.dataset.copy = index
-      // Screen readers and the Tab key meet each piece once, in the first hanging.
-      copy.setAttribute("aria-hidden", "true")
-      copy.querySelector("a").tabIndex = -1
-      wall.append(copy)
-      place(copy)
-    }
-  }
-
-  const fill = () => {
-    while (wall.clientWidth && wall.getBoundingClientRect().bottom < innerHeight * 3) hangMore()
   }
 
   let lastWidth = 0
@@ -99,14 +75,12 @@ const pieces = await Promise.all(
     if (wall.clientWidth === lastWidth) return
     lastWidth = wall.clientWidth
     arrange()
-    fill()
   }).observe(wall)
-  addEventListener("scroll", fill, { passive: true })
 
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches
   const lightbox = new PhotoSwipeLightbox({
     gallery: "#wall",
-    children: "li:not([data-copy]) > a",
+    children: "li > a",
     pswpModule: () => import("photoswipe"),
     bgOpacity: 1,
     showHideAnimationType: reduced ? "none" : "zoom",
@@ -140,18 +114,6 @@ const pieces = await Promise.all(
     })
   })
   lightbox.init()
-
-  // A repeat opens the same piece as the original, zooming out of the frame clicked.
-  let clicked
-  lightbox.addFilter("thumbEl", (thumb, data, index) =>
-    clicked && Number(clicked.closest("li").dataset.copy) === index ? clicked.querySelector("img") : thumb
-  )
-  wall.addEventListener("click", event => {
-    clicked = event.target.closest("li[data-copy] > a")
-    if (!clicked || event.ctrlKey || event.metaKey || event.shiftKey) return
-    event.preventDefault()
-    lightbox.loadAndOpen(Number(clicked.parentElement.dataset.copy), { gallery: wall })
-  })
 
   // "Detail from Picture Perfect" and similar links open the piece itself.
   for (const link of document.querySelectorAll("[data-open]")) {

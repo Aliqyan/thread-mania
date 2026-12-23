@@ -185,7 +185,7 @@ h1 {
 
 /* Collection: a painted wall, lit from above, with every frame on its own nail */
 #collection {
-  padding: clamp(56px, 8vw, 110px) var(--gutter) 0;
+  padding: clamp(56px, 8vw, 110px) var(--gutter);
   overflow: hidden;
   background-color: #ddd6c9;
   background-image:
