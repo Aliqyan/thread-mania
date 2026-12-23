@@ -1,16 +1,17 @@
 ---
 import Design from "../../layouts/Design.astro"
 import Portrait from "../../components/openings/Portrait.astro"
-import Roses from "../../components/openings/Roses.astro"
 import "@fontsource/playfair-display"
 import "@fontsource/lora"
 import "@fontsource/lora/400-italic.css"
 ---
 <Design name="Openings">
-  <div class="trial" data-n="1"><Portrait /></div>
-  <div class="trial" data-n="2" hidden><Roses /></div>
+  <div class="trial" data-n="1"><Portrait art="roses" id="story-1" /></div>
+  <div class="trial" data-n="2" hidden><Portrait art="iris" id="story-2" /></div>
+  <div class="trial" data-n="3" hidden><Portrait art="gown" id="story-3" /></div>
+  <div class="trial" data-n="4" hidden><Portrait art="urn" id="story-4" /></div>
   <div class="switch" role="group" aria-label="Design">
-    <button type="button" aria-pressed="true">1</button><button type="button" aria-pressed="false">2</button>
+    <button type="button" aria-pressed="true">1</button><button type="button" aria-pressed="false">2</button><button type="button" aria-pressed="false">3</button><button type="button" aria-pressed="false">4</button>
   </div>
 </Design>
 
@@ -31,7 +32,7 @@ import "@fontsource/lora/400-italic.css"
   html body, html .pswp { font-family: "Lora", Georgia, serif; }
   #collection { padding-top: 56px; }
   #collection .head { display: none; }
-  .switch { position: fixed; top: 12px; right: 12px; z-index: 20; display: flex; gap: 2px; padding: 3px; background: #27212a; border-radius: 6px; font: 14px/1 system-ui, sans-serif; }
+  .switch { position: fixed; bottom: 12px; right: 12px; z-index: 20; display: flex; gap: 2px; padding: 3px; background: #27212a; border-radius: 6px; font: 14px/1 system-ui, sans-serif; }
   .switch button { width: 32px; height: 32px; border: 0; border-radius: 4px; background: none; color: #fff; font: inherit; cursor: pointer; }
   .switch [aria-pressed="true"] { background: #fff; color: #27212a; }
 </style>
