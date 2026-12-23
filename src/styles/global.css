@@ -204,7 +204,7 @@ h1 {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: clamp(56px, 6vw, 88px) clamp(32px, 5vw, 76px);
+  gap: clamp(32px, 5vw, 76px);
   max-width: 1500px;
   margin: 0 auto;
   padding: 0;
@@ -212,14 +212,12 @@ h1 {
 }
 
 .wall li {
-  width: max(calc(var(--hang) * var(--ratio)), 260px);
+  width: calc(var(--hang) * var(--ratio));
+  max-width: 100%;
 }
 
 .wall a {
   display: block;
-  width: calc(var(--hang) * var(--ratio));
-  max-width: 100%;
-  margin-inline: auto;
   cursor: zoom-in;
 }
 
@@ -234,17 +232,16 @@ h1 {
   box-shadow: 0 1px 2px rgb(39 33 42 / 0.3), 0 24px 34px -10px rgb(39 33 42 / 0.42);
 }
 
-.wall h3 {
-  margin-top: 28px;
-  font-size: 1.35rem;
-}
-
+/* Titles and captions show only in the full-screen viewer. They stay in the
+   page so the viewer can read them and screen readers can announce them. */
+.wall h3,
 .wall p {
-  margin: 6px 0 0;
-  max-width: 25em;
-  font-size: 1.0625rem;
-  line-height: 1.45;
-  color: var(--soft);
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* Story */
@@ -402,14 +399,6 @@ footer {
 
   .wall {
     --hang: 440px;
-  }
-
-  .wall li {
-    width: 100%;
-  }
-
-  .wall a {
-    margin-inline: 0;
   }
 }
 
