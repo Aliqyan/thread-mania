@@ -2,7 +2,7 @@
 import { getImage } from "astro:assets"
 import data from "../data/pieces.json"
 
-const files = import.meta.glob("../assets/pieces/*.{png,webp}", { eager: true })
+const files = import.meta.glob("../assets/pieces/*.{jpg,png,webp}", { eager: true })
 const sources = Object.fromEntries(
   Object.entries(files).map(([path, file]) => [path.match(/([^/]+)\.\w+$/)[1], file.default])
 )
