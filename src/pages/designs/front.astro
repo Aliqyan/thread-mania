@@ -1,10 +1,12 @@
 ---
 import { Image } from "astro:assets"
 import Design from "../../layouts/Design.astro"
+import Thread from "../../components/Thread.astro"
 import profile from "../../assets/profile.webp"
 ---
 <Design name="Front">
 <section class="lede">
+  <Thread />
   <h1>Living life one stitch at a time</h1>
   <details id="bio">
     <summary>
@@ -71,6 +73,7 @@ import profile from "../../assets/profile.webp"
 
 <style>
   .lede { text-align: center; padding: 8px var(--gutter) 28px; }
+  .lede :global(.thread) { width: min(100%, 320px); margin: 0 auto 12px; }
   h1 { font-size: clamp(1.9rem, 4vw, 3rem); }
   details { max-width: 40em; margin: 18px auto 0; scroll-margin-top: 16px; }
   summary { display: inline-flex; align-items: center; gap: 14px; cursor: pointer; list-style: none; text-align: left; padding: 8px 22px 8px 8px; border: 1px solid #d9d4ca; border-radius: 99px; background: var(--lit); line-height: 1.3; }
