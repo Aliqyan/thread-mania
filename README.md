@@ -1,6 +1,6 @@
 # Thread Mania
 
-A gallery of my mom's needlework. [Visit the site](https://aliqyan.github.io/thread-mania/).
+A gallery of my mom's needlework. [Visit the site](https://thread-mania.com/).
 
 Built with [Astro](https://astro.build) and [PhotoSwipe](https://photoswipe.com), with comments by Disqus.
 
