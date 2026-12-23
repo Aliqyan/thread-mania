@@ -10,21 +10,29 @@ import "@fontsource/lora/400-italic.css"
   <div class="trial" data-n="2" hidden><Portrait art="iris" id="story-2" /></div>
   <div class="trial" data-n="3" hidden><Portrait art="gown" id="story-3" /></div>
   <div class="trial" data-n="4" hidden><Portrait art="urn" id="story-4" /></div>
-  <div class="switch" role="group" aria-label="Design">
-    <button type="button" aria-pressed="true">1</button><button type="button" aria-pressed="false">2</button><button type="button" aria-pressed="false">3</button><button type="button" aria-pressed="false">4</button>
+  <div class="switch">
+    <span>Art</span><div role="group" aria-label="Art">
+      <button type="button" data-n="1">1</button><button type="button" data-n="2">2</button><button type="button" data-n="3">3</button><button type="button" data-n="4">4</button>
+    </div>
+    <span>Photo</span><div role="group" aria-label="Photo">
+      <button type="button" data-s="A">A</button><button type="button" data-s="B">B</button><button type="button" data-s="C">C</button>
+    </div>
   </div>
 </Design>
 
 <script>
   // Only for comparing trial designs; this does not ship.
+  const root = document.documentElement
   const buttons = [...document.querySelectorAll<HTMLButtonElement>(".switch button")]
-  const show = (n: string) => {
-    document.documentElement.dataset.opening = n
+  const show = (n: string, spot: string) => {
+    root.dataset.opening = n
+    root.dataset.spot = spot
     document.querySelectorAll<HTMLElement>(".trial").forEach(trial => (trial.hidden = trial.dataset.n !== n))
-    buttons.forEach(button => button.setAttribute("aria-pressed", String(button.textContent === n)))
+    buttons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.n === n || b.dataset.s === spot)))
     scrollTo({ top: 0, behavior: "instant" })
   }
-  buttons.forEach(button => button.addEventListener("click", () => show(button.textContent!)))
+  buttons.forEach(b => b.addEventListener("click", () => show(b.dataset.n ?? root.dataset.opening!, b.dataset.s ?? root.dataset.spot!)))
+  show("1", "A")
 </script>
 
 <style is:global>
@@ -32,7 +40,8 @@ import "@fontsource/lora/400-italic.css"
   html body, html .pswp { font-family: "Lora", Georgia, serif; }
   #collection { padding-top: 56px; }
   #collection .head { display: none; }
-  .switch { position: fixed; bottom: 12px; right: 12px; z-index: 20; display: flex; gap: 2px; padding: 3px; background: #27212a; border-radius: 6px; font: 14px/1 system-ui, sans-serif; }
-  .switch button { width: 32px; height: 32px; border: 0; border-radius: 4px; background: none; color: #fff; font: inherit; cursor: pointer; }
+  .switch { position: fixed; bottom: 12px; right: 12px; z-index: 20; display: flex; align-items: center; gap: 6px; padding: 3px 3px 3px 10px; color: #cfc8d1; background: #27212a; border-radius: 6px; font: 14px/1 system-ui, sans-serif; }
+  .switch button { width: 28px; height: 32px; border: 0; border-radius: 4px; background: none; color: #fff; font: inherit; cursor: pointer; }
   .switch [aria-pressed="true"] { background: #fff; color: #27212a; }
+  @media (max-width: 760px) { .portrait .words { padding-bottom: 60px; } }
 </style>
