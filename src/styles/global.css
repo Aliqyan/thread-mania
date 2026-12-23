@@ -6,7 +6,6 @@
   --soft: #635b66;
   --floss: #a02350;
   --gutter: clamp(20px, 5vw, 80px);
-  --display: "Homemade Apple", cursive;
 }
 
 * {
@@ -36,14 +35,13 @@ h1,
 h2,
 h3 {
   margin: 0;
-  font-family: var(--display);
-  font-weight: 400;
-  line-height: 1.6;
+  font-weight: 600;
+  line-height: 1.25;
   text-wrap: balance;
 }
 
 h2 {
-  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  font-size: clamp(1.6rem, 2.6vw, 2.1rem);
 }
 
 a {
@@ -252,7 +250,8 @@ figure {
 
 .pswp__caption strong {
   display: block;
-  font: 1.4rem/1.3 var(--display);
+  font-size: 1.2rem;
+  font-weight: 600;
 }
 
 .pswp__caption span {
