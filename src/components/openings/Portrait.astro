@@ -29,61 +29,38 @@ const [src, alt] = {
   </div>
   <div class="her">
     <Image class="art" src={src} alt={alt} loading="eager" />
-    <Image class="face" src={profile} width={319} alt="Muba Tapia, smiling, with a small flower painted on one cheek" loading="eager" />
   </div>
 </section>
 
 <style>
-  /* --tall: height of the cut-out; --in: how far her photo overlaps it */
-  .portrait { --paper: #f5e0d9; --tall: 92svh; --in: 60px; --face: clamp(170px, 17vw, 240px); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(20px, 3vw, 56px); min-height: 100svh; padding: 0 clamp(24px, 7vw, 120px); background: var(--paper); color: #38202a; }
-  .iris { --paper: #f8eed6; --tall: 90svh; --in: 36px; }
-  .gown { --paper: #f3e3ea; --tall: min(84svh, 52vw); --in: 44px; }
-  .urn { --paper: #e6ebdc; --tall: min(78svh, 38vw); --in: 40px; }
+  /* --tall: height of the cut-out */
+  .portrait { --paper: #f5e0d9; --tall: 92svh; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(20px, 3vw, 56px); min-height: 100svh; padding: 0 clamp(24px, 7vw, 120px); background: var(--paper); color: #38202a; }
+  .iris { --paper: #f8eed6; --tall: 90svh; }
+  .gown { --paper: #f3e3ea; --tall: min(84svh, 52vw); }
+  .urn { --paper: #e6ebdc; --tall: min(78svh, 38vw); }
   .words { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: clamp(28px, 5svh, 56px) 0 20px; }
   .words > :global(.thread) { width: clamp(170px, 18vw, 250px); margin: auto 0 clamp(16px, 3svh, 28px); }
   h1 { max-width: 10em; font-size: clamp(2.3rem, 4.6vw, 4.4rem); }
-  .who { display: flex; align-items: flex-start; gap: 18px; margin: clamp(14px, 3svh, 28px) 0 auto; }
+  .who { display: flex; align-items: center; gap: 18px; margin: clamp(14px, 3svh, 28px) 0 auto; }
   .words :global(.story) { max-width: 36em; }
-  .who :global(.mini) { display: none; flex: none; width: 92px; border-radius: 50%; }
+  .who:has(:global([open])) { align-items: flex-start; }
+  /* mirrored, so she looks towards the words and the art */
+  .who :global(.mini) { flex: none; width: 92px; border-radius: 50%; scale: -1 1; }
   .words :global(summary), .words :global(.shut) { color: var(--floss); font-size: 1.15rem; }
-  .her { position: sticky; top: 0; align-self: start; height: 100svh; display: flex; align-items: center; padding-left: calc(var(--face) - var(--in)); }
+  .her { position: sticky; top: 0; align-self: start; height: 100svh; display: flex; align-items: center; }
   .her :global(.art) { width: auto; max-width: none; height: var(--tall); filter: drop-shadow(0 5px 5px rgb(70 40 40 / 0.22)); }
-  .her :global(.face) { position: absolute; left: 0; bottom: 11svh; width: var(--face); border-radius: 4px; box-shadow: 0 16px 28px -12px rgb(60 30 30 / 0.55); }
   .down { display: grid; place-items: center; width: 52px; height: 52px; color: var(--floss); }
   .down span { margin-top: -8px; width: 18px; height: 18px; border: solid; border-width: 0 2px 2px 0; rotate: 45deg; }
   @media (prefers-reduced-motion: no-preference) { .down span { animation: nod 2.4s ease-in-out infinite; } }
   @keyframes nod { 50% { translate: 0 7px; } }
   @media (max-width: 760px) {
-    .portrait { --face: min(40vw, 22svh); --tall: 45svh; --in: 22px; display: flex; flex-direction: column; gap: 0; padding: 0 var(--gutter); }
-    .gown { --tall: min(43svh, 82vw); --in: 46px; }
-    .urn { --tall: min(38svh, 66vw); --in: 52px; }
+    .portrait { --tall: 45svh; display: flex; flex-direction: column; gap: 0; padding: 0 var(--gutter); }
+    .gown { --tall: min(43svh, 82vw); }
+    .urn { --tall: min(38svh, 66vw); }
     .her { order: -1; position: relative; top: auto; align-self: center; height: auto; padding-top: 16px; }
-    .her :global(.face) { bottom: 0; }
     .words { flex: 1; align-items: center; text-align: center; padding: 20px 0 8px; }
     .words > :global(.thread) { width: 150px; margin: auto 0 12px; }
     h1 { font-size: 2.3rem; }
-    .who { flex-direction: column; align-items: center; gap: 4px; margin: 10px 0 auto; }
-  }
-</style>
-
-<style is:global>
-  /* Trial spots for her photo. A: beside the story link. B: on its own, clear of the art. C: behind the art. */
-  [data-spot="A"] .portrait .face { display: none; }
-  [data-spot="A"] .portrait .her { padding-left: 0; }
-  [data-spot="A"] .portrait .who .mini { display: block; }
-  [data-spot="A"] .portrait .who { align-items: center; }
-  [data-spot="A"] .portrait .who:has([open]) { align-items: flex-start; }
-  [data-spot="B"] .portrait { --in: -36px; --face: clamp(160px, 16vw, 230px); }
-  [data-spot="B"] .portrait .her .face { bottom: auto; top: 50%; translate: 0 -50%; box-shadow: none; }
-  [data-spot="C"] .portrait { --face: clamp(230px, 23vw, 319px); --in: 84px; }
-  [data-spot="C"] .portrait .her .face { bottom: auto; top: 15svh; box-shadow: none; }
-  [data-spot="C"] .portrait .her .art { position: relative; z-index: 1; }
-  @media (max-width: 760px) {
-    [data-spot="B"] .portrait { --face: 34vw; --in: -16px; --tall: min(40svh, 78vw); }
-    [data-spot="B"] .portrait.urn { --tall: 48vw; }
-    [data-spot="B"] .portrait.gown { --tall: 68vw; }
-    [data-spot="C"] .portrait { --face: 50vw; --in: 34px; }
-    [data-spot="C"] .portrait.urn, [data-spot="C"] .portrait.gown { --in: 88px; }
-    [data-spot="C"] .portrait .her .face { top: 40px; }
+    .who, .who:has(:global([open])) { flex-direction: column; align-items: center; gap: 4px; margin: 10px 0 auto; }
   }
 </style>
