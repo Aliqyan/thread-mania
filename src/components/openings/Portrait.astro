@@ -41,7 +41,7 @@ const [src, alt] = {
   .words { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: clamp(28px, 5svh, 56px) 0 20px; }
   .words > :global(.thread) { width: clamp(170px, 18vw, 250px); margin: auto 0 clamp(16px, 3svh, 28px); }
   h1 { max-width: 10em; font-size: clamp(2.3rem, 4.6vw, 4.4rem); }
-  .who { display: flex; align-items: center; gap: 26px; margin: clamp(14px, 3svh, 28px) 0 auto; }
+  .who { scroll-margin-top: 24px; display: flex; align-items: center; gap: 26px; margin: clamp(14px, 3svh, 28px) 0 auto; }
   .words :global(.story) { max-width: 36em; }
   .who:has(:global([open])) { align-items: flex-start; }
   /* on the right of the link, so she looks towards the words */
@@ -69,8 +69,9 @@ const [src, alt] = {
 <style is:global>
   /* Trial: needlework on the left, words on the right; her photo leads the link, so she looks at the art. */
   @media (min-width: 761px) {
-    [data-side="left"] .portrait { grid-template-columns: auto minmax(0, 1fr); gap: clamp(40px, 9vw, 150px); }
-    [data-side="left"] .portrait .her { order: -1; }
+    [data-side="left"] .portrait { grid-template-columns: 50vw minmax(0, 1fr); gap: 0; }
+    [data-side="left"] .portrait .her { order: -1; justify-content: center; padding-right: 7vw; }
     [data-side="left"] .portrait .who .mini { order: 0; }
+    [data-side="left"] .portrait .who:has([open]) { flex-direction: column; gap: 8px; }
   }
 </style>

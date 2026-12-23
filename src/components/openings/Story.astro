@@ -61,7 +61,7 @@ const { id } = Astro.props
     const summary = story.querySelector("summary")!
     // The link sits low on the screen, so bring the opened story up into view.
     summary.addEventListener("click", () => {
-      if (!story.open) requestAnimationFrame(() => story.scrollIntoView({ block: "start" }))
+      if (!story.open) requestAnimationFrame(() => (story.closest(".who") ?? story).scrollIntoView({ block: "start" }))
     })
     story.querySelector(".shut")!.addEventListener("click", () => {
       story.open = false
