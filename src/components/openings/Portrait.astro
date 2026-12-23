@@ -20,7 +20,7 @@ const [src, alt] = {
 <section class:list={["portrait", art]}>
   <div class="words">
     <Thread />
-    <h1>Living life one stitch at a time</h1>
+    <h1>Living life one <br />stitch at a time</h1>
     <div class="who">
       <Image class="mini" src={profile} width={319} alt="Muba Tapia, smiling, with a small flower painted on one cheek" loading="eager" />
       <Story id={id} />
@@ -46,7 +46,7 @@ const [src, alt] = {
   .who:has(:global([open])) { flex-direction: column; align-items: flex-start; gap: 8px; }
   /* before the link, so she looks at the needlework */
   .who :global(.mini) { flex: none; width: 112px; border-radius: 50%; }
-  .words :global(summary), .words :global(.shut) { color: var(--floss); font-size: 1.15rem; }
+  .words :global(summary), .words :global(.shut) { color: var(--floss); font-size: 1.15rem; white-space: nowrap; }
   .her { order: -1; position: sticky; top: 0; align-self: start; height: 100svh; display: flex; align-items: center; justify-content: center; padding-right: 7vw; }
   .her :global(.art) { width: auto; max-width: none; height: var(--tall); filter: drop-shadow(0 5px 5px rgb(70 40 40 / 0.22)); }
   .down { display: grid; place-items: center; width: 52px; height: 52px; color: var(--floss); }
