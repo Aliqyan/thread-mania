@@ -26,7 +26,7 @@ const pieces = await Promise.all(
         <img
           src={wall.src}
           srcset={wall.srcSet.attribute}
-          sizes={`(max-width: 640px) 88vw, ${Math.round(ratio * 400)}px`}
+          sizes="(max-width: 640px) 45vw, (max-width: 1100px) 30vw, 350px"
           width={src.width}
           height={src.height}
           alt={alt}
@@ -43,6 +43,32 @@ const pieces = await Promise.all(
 <script>
   import PhotoSwipeLightbox from "photoswipe/lightbox"
   import "photoswipe/style.css"
+
+  const wall = document.querySelector("#wall")
+
+  const arrange = () => {
+    const width = wall.clientWidth
+    const columns = width < 640 ? 2 : width < 1000 ? 3 : 4
+    const gap = parseFloat(getComputedStyle(wall).columnGap)
+    const column = (width - gap * (columns - 1)) / columns
+    const heights = Array(columns).fill(0)
+    wall.classList.add("placed")
+    for (const item of wall.children) {
+      const shortest = heights.indexOf(Math.min(...heights))
+      item.style.width = `${column}px`
+      item.style.left = `${shortest * (column + gap)}px`
+      item.style.top = `${heights[shortest]}px`
+      heights[shortest] += column / parseFloat(item.style.getPropertyValue("--ratio")) + gap
+    }
+    wall.style.height = `${Math.max(...heights) - gap}px`
+  }
+
+  let lastWidth = 0
+  new ResizeObserver(() => {
+    if (wall.clientWidth === lastWidth) return
+    lastWidth = wall.clientWidth
+    arrange()
+  }).observe(wall)
 
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches
   const lightbox = new PhotoSwipeLightbox({

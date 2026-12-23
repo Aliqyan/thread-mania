@@ -198,13 +198,13 @@ h1 {
   color: var(--soft);
 }
 
-/* Every piece hangs at the same height and keeps its own proportions. */
+/* A waterfall: equal-width columns with no rows. The script places each piece
+   in the shortest column; without it, CSS columns give much the same look. */
 .wall {
-  --hang: clamp(300px, 29vw, 420px);
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: clamp(32px, 5vw, 76px);
+  --gap: clamp(12px, 2.6vw, 40px);
+  position: relative;
+  columns: 4 240px;
+  column-gap: var(--gap);
   max-width: 1500px;
   margin: 0 auto;
   padding: 0;
@@ -212,8 +212,18 @@ h1 {
 }
 
 .wall li {
-  width: calc(var(--hang) * var(--ratio));
-  max-width: 100%;
+  position: relative;
+  break-inside: avoid;
+  margin-bottom: var(--gap);
+}
+
+.wall.placed {
+  columns: auto;
+}
+
+.wall.placed li {
+  position: absolute;
+  margin: 0;
 }
 
 .wall a {
@@ -395,10 +405,6 @@ footer {
 
   .hello img {
     width: 170px;
-  }
-
-  .wall {
-    --hang: 440px;
   }
 }
 
