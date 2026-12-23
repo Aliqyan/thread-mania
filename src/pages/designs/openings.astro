@@ -14,6 +14,9 @@ import "@fontsource/lora/400-italic.css"
     <span>Art</span><div role="group" aria-label="Art">
       <button type="button" data-n="1">1</button><button type="button" data-n="2">2</button><button type="button" data-n="3">3</button><button type="button" data-n="4">4</button>
     </div>
+    <span>Side</span><div role="group" aria-label="Side the art is on">
+      <button type="button" data-s="left">L</button><button type="button" data-s="right">R</button>
+    </div>
   </div>
 </Design>
 
@@ -21,14 +24,15 @@ import "@fontsource/lora/400-italic.css"
   // Only for comparing trial designs; this does not ship.
   const root = document.documentElement
   const buttons = [...document.querySelectorAll<HTMLButtonElement>(".switch button")]
-  const show = (n: string) => {
+  const show = (n: string, side: string) => {
     root.dataset.opening = n
+    root.dataset.side = side
     document.querySelectorAll<HTMLElement>(".trial").forEach(trial => (trial.hidden = trial.dataset.n !== n))
-    buttons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.n === n)))
+    buttons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.n === n || b.dataset.s === side)))
     scrollTo({ top: 0, behavior: "instant" })
   }
-  buttons.forEach(b => b.addEventListener("click", () => show(b.dataset.n!)))
-  show("1")
+  buttons.forEach(b => b.addEventListener("click", () => show(b.dataset.n ?? root.dataset.opening!, b.dataset.s ?? root.dataset.side!)))
+  show("1", "left")
 </script>
 
 <style is:global>
