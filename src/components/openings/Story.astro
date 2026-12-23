@@ -1,0 +1,87 @@
+---
+// Her greeting and story, folded away until asked for. It opens in the page, not over it.
+const { id } = Astro.props
+---
+<details class="story">
+  <summary><span class="more">Read more about her story</span><span class="less">Close her story</span><i aria-hidden="true"></i></summary>
+  <div class="blurbs">
+      <p>Thank you for taking the time to visit. I present to you my labour of love, a hobby which brings out my creative best and simultaneously helps me relax after a long day at work. Fill your senses with <a href="#collection">highlights of my work</a>, read the <a href={`#${id}`}>juicy bits about how it all started</a> or leave me with a <a href="#comments">word of encouragement</a>.</p>
+      <p class="sign">Enjoy, Muba</p>
+      <h2 id={id}>How it all started</h2>
+
+          <p>
+            I was taught the basics of sewing, cross stitch, crochet and knitting in middle school, but
+            never really put that to practical use except for the occasional repair of rips and tears in
+            clothing, fixing fallen buttons or re do the trouser hems.
+          </p>
+          <p>
+            Subsequently, for the better part of my life, my tryst with the needle and thread had more
+            to do with placing surgical sutures on human tissues in the setting of the OR and I took
+            great efforts to ensure my patients had the least conspicuous surgical scar that blended
+            with the surrounding skin tone and texture.
+          </p>
+          <p>
+            12 years ago, whilst preparing for the Canadian Medical Licensing Board exams, cross stitch
+            canvasses provided the much needed distraction from the routine of reading medical text
+            books and attempting mock exams. That marked the start of my midlife passion of needle art.
+          </p>
+          <p>
+            My first few canvases were traditional cross stitch using DMC/Anchor cotton floss on a 14
+            or 18 count canvas. I worked on getting the tension right for an even finish as I played
+            with extensive palette of colours. As my confidence grew, I continued experimenting with
+            different stitches, threads and finally moving on to using beads and ribbons to add texture
+            to the final product. For most of my creative works, I have used the floral theme as it
+            provided endless possibilities to work with form, colours and textures.
+          </p>
+          <p>
+            What started as a distraction has now became a passion. From conceptualization and execution
+            to the finished final canvas averages anywhere from 4-6 months. Needle art provides me the
+            much needed relaxation and helps me unwind after a physically long and a mentally exhausting
+            day at work. It helps channel my creative streak, giving an expressive medium to the artist
+            within me.
+          </p>
+          <p>
+            So far, I have shared my completed needle art with just a few friends. I have never had any
+            public display of my work. This website is an attempt to widely share my passion with friends
+            and family around the world. I invite you to browse through each of my completed pieces of
+            art. You can expand on the pictures to appreciate the intricacies of the stitches used. And
+            then, I request you to <a href="#comments">leave your reviews</a>, your honest suggestions
+            to help me improve upon my work. Thank you so much for your valuable time.
+          </p>
+          <p>
+            Finally, I’d also like to thank my son Aliqyan for putting together this website. It took a
+            little cajoling to nudge him into action, but he rose to the task and delivered much more.
+          </p>
+    <button class="shut" type="button">Close her story</button>
+  </div>
+</details>
+
+<script>
+  for (const story of document.querySelectorAll<HTMLDetailsElement>("details.story")) {
+    const summary = story.querySelector("summary")!
+    // The link sits low on the screen, so bring the opened story up into view.
+    summary.addEventListener("click", () => {
+      if (!story.open) requestAnimationFrame(() => story.scrollIntoView({ block: "start" }))
+    })
+    story.querySelector(".shut")!.addEventListener("click", () => {
+      story.open = false
+      summary.focus({ preventScroll: true })
+      story.closest("section")!.scrollIntoView({ block: "start" })
+    })
+  }
+</script>
+
+<style is:global>
+  .story { scroll-margin-top: 24px; }
+  .story summary { display: inline-flex; align-items: center; gap: 12px; padding: 10px 0; cursor: pointer; list-style: none; }
+  .story summary::-webkit-details-marker { display: none; }
+  .story summary i { position: relative; width: 13px; height: 13px; }
+  .story summary i::before, .story summary i::after { content: ""; position: absolute; top: 6px; left: 0; width: 13px; height: 1.5px; background: currentColor; transition: rotate 0.25s; }
+  .story:not([open]) summary i::after { rotate: 90deg; }
+  .story .less, .story[open] .more { display: none; }
+  .story[open] .less { display: inline; }
+  .blurbs { text-align: left; }
+  .blurbs h2 { font-size: 1.8rem; margin-top: 36px; scroll-margin-top: 24px; }
+  .blurbs .sign { font-style: italic; }
+  .shut { margin-top: 12px; padding: 10px 0; border: 0; background: none; font: inherit; color: inherit; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+</style>

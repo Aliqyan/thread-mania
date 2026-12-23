@@ -1,0 +1,33 @@
+---
+// The floss from the logo stitches itself down the page and points to the work.
+import Thread from "../Thread.astro"
+import Story from "./Story.astro"
+---
+<section class="running">
+  <Thread />
+  <h1>Living life one stitch at a time</h1>
+  <Story id="story-1" />
+  <a class="down" href="#collection" aria-label="See the needlework"><span></span></a>
+</section>
+
+<style>
+  .running { display: flex; flex-direction: column; align-items: center; min-height: 100svh; padding: clamp(40px, 9svh, 96px) var(--gutter) 0; text-align: center; }
+  .running > :global(.thread) { width: min(78vw, 440px, 52svh); margin: 0 0 clamp(16px, 3svh, 32px); }
+  h1 { font-size: clamp(2.2rem, 5.2vw, 4.2rem); }
+  .running :global(.story) { max-width: 38em; margin-top: clamp(8px, 2svh, 20px); }
+  .running :global(summary), .running :global(.shut) { color: var(--floss); }
+  /* the running stitch takes whatever height is left */
+  .down { position: relative; flex: 1; width: 48px; min-height: 110px; margin: 16px 0 20px; }
+  .down span { position: absolute; inset: 0 0 6px calc(50% - 1.5px); width: 3px; background: repeating-linear-gradient(var(--floss) 0 14px, transparent 14px 22px); }
+  .down::after { content: ""; position: absolute; bottom: 4px; left: calc(50% - 8px); width: 16px; height: 16px; border: solid var(--floss); border-width: 0 3px 3px 0; rotate: 45deg; }
+  @media (prefers-reduced-motion: no-preference) {
+    .down span { animation: sew 1.6s 1.5s steps(9) both; }
+    .down::after { animation: land 0.3s 3s both; }
+    .running :global(.floss path) { stroke-dasharray: 1 2; animation: draw 0.6s linear both; }
+    .running :global(.floss path:nth-child(2)) { animation-delay: 0.5s; }
+    .running :global(.floss path:nth-child(3)) { animation-delay: 1s; }
+  }
+  @keyframes draw { from { stroke-dashoffset: 1.02; } }
+  @keyframes sew { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
+  @keyframes land { from { opacity: 0; } }
+</style>
