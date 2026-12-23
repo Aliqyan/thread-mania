@@ -5,16 +5,12 @@ import { Image } from "astro:assets"
 import Thread from "./Thread.astro"
 import Story from "./Story.astro"
 import gown from "../assets/details/gown.webp"
-import profile from "../assets/profile.webp"
 ---
 <section class="opening">
   <div class="words">
     <Thread />
     <h1>Living life one <br />stitch at a time</h1>
-    <div class="who">
-      <Image class="mini" src={profile} width={319} alt="Muba Tapia, smiling, with a small flower painted on one cheek" loading="eager" />
-      <Story />
-    </div>
+    <Story />
     <a class="down" href="#collection" aria-label="See the needlework"><span></span></a>
   </div>
   <div class="her">
@@ -28,12 +24,7 @@ import profile from "../assets/profile.webp"
   .words { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: clamp(28px, 5svh, 56px) 0 20px; }
   .words > :global(.thread) { width: clamp(170px, 18vw, 250px); margin: auto 0 clamp(16px, 3svh, 28px); }
   h1 { white-space: nowrap; font-size: clamp(2.2rem, 3.7vw, 3.8rem); line-height: 1.85; }
-  .who { scroll-margin-top: 24px; display: flex; align-items: center; gap: clamp(14px, 2vw, 26px); margin: clamp(14px, 3svh, 28px) 0 auto; }
-  .words :global(.story) { max-width: 36em; }
-  .who:has(:global([open])) { flex-direction: column; align-items: flex-start; gap: 8px; }
-  /* before the link, so she looks at the needlework */
-  .who :global(.mini) { flex: none; width: clamp(72px, 8.75vw, 112px); border-radius: 50%; }
-  .words :global(summary), .words :global(.shut) { color: var(--floss); font-size: 1.15rem; white-space: nowrap; }
+  .words > :global(.story) { margin: clamp(14px, 3svh, 28px) 0 auto; }
   .her { order: -1; position: sticky; top: 0; align-self: start; height: 100svh; display: flex; align-items: center; justify-content: center; padding-right: 7vw; }
   .her :global(.art) { width: auto; max-width: none; height: var(--tall); filter: drop-shadow(0 5px 5px rgb(70 40 40 / 0.22)); }
   .down { display: grid; place-items: center; width: 52px; height: 52px; color: var(--floss); }
@@ -46,11 +37,7 @@ import profile from "../assets/profile.webp"
     .words { position: static; padding: 28px 24px 0; }
     .words > :global(.thread) { width: 130px; margin: 0; }
     h1 { margin-top: 4px; font-size: min(9.4vw, 2.6rem); line-height: 1.7; }
-    .who { align-self: stretch; justify-content: space-between; gap: 8px; margin: 6px 0 0; }
-    /* after the link, so she looks at the words */
-    .who :global(.mini) { order: 1; width: min(76px, 19vw); }
-    .who:has(:global([open])) :global(.mini) { order: 0; }
-    .words :global(summary) { font-size: min(1.1rem, 4.4vw); }
+    .words > :global(.story) { margin: 6px 0 0; }
     .her { order: 1; position: relative; flex: 1; align-self: stretch; height: auto; min-height: 300px; padding: 0; }
     .her :global(.art) { position: absolute; top: 14px; left: 50%; translate: -50% 0; }
     .down { position: absolute; z-index: 1; bottom: 14px; left: 50%; translate: -50% 0; border-radius: 50%; background: var(--paper); }

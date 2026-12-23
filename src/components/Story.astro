@@ -1,8 +1,14 @@
 ---
 // Her greeting and story, folded away until asked for. It opens in the page, not over it.
+import { Image } from "astro:assets"
+import profile from "../assets/profile.webp"
 ---
 <details class="story">
-  <summary><span class="more">Read more about her story</span><span class="less">Close her story</span><i aria-hidden="true"></i></summary>
+  <summary>
+    <Image class="mini" src={profile} width={319} alt="" loading="eager" />
+    <span class="label">Muba’s story</span>
+    <i aria-hidden="true"></i>
+  </summary>
   <div class="blurbs">
       <p>Thank you for taking the time to visit. I present to you my labour of love, a hobby which brings out my creative best and simultaneously helps me relax after a long day at work. Fill your senses with <a href="#collection">highlights of my work</a>, read the <a href="#story">juicy bits about how it all started</a> or leave me with a <a href="#comments">word of encouragement</a>.</p>
       <p class="sign">Enjoy, Muba</p>
@@ -51,16 +57,16 @@
             Finally, I’d also like to thank my son Aliqyan for putting together this website. It took a
             little cajoling to nudge him into action, but he rose to the task and delivered much more.
           </p>
-    <button class="shut" type="button">Close her story</button>
+    <button class="shut" type="button">Close Muba’s story</button>
   </div>
 </details>
 
 <script>
   for (const story of document.querySelectorAll<HTMLDetailsElement>("details.story")) {
     const summary = story.querySelector("summary")!
-    // The link sits low on the screen, so bring the opened story up into view.
+    // The title sits low on the screen, so bring the opened story up into view.
     summary.addEventListener("click", () => {
-      if (!story.open) requestAnimationFrame(() => (story.closest(".who") ?? story).scrollIntoView({ block: "start" }))
+      if (!story.open) requestAnimationFrame(() => story.scrollIntoView({ block: "start" }))
     })
     story.querySelector(".shut")!.addEventListener("click", () => {
       story.open = false
@@ -71,16 +77,25 @@
 </script>
 
 <style is:global>
-  .story { scroll-margin-top: 24px; }
-  .story summary { display: inline-flex; align-items: center; gap: 12px; padding: 10px 0; cursor: pointer; list-style: none; }
+  .story { max-width: 36em; scroll-margin-top: 24px; }
+  .story summary { display: inline-flex; align-items: center; gap: 20px; color: var(--floss); cursor: pointer; list-style: none; }
   .story summary::-webkit-details-marker { display: none; }
-  .story summary i { position: relative; width: 13px; height: 13px; }
-  .story summary i::before, .story summary i::after { content: ""; position: absolute; top: 6px; left: 0; width: 13px; height: 1.5px; background: currentColor; transition: rotate 0.25s; }
+  /* before the title, so she looks at the needlework */
+  .story .mini { flex: none; width: clamp(76px, 8vw, 104px); border-radius: 50%; }
+  /* the title is underlined with a running stitch, which runs along when touched */
+  .story .label { padding: 0 2px 6px; font: 1.6rem/1.7 var(--display); white-space: nowrap; background: repeating-linear-gradient(90deg, currentColor 0 10px, transparent 10px 16px) 0 100% / calc(100% + 16px) 2px no-repeat; transition: background-position 0.4s; }
+  .story summary:hover .label { background-position: -16px 100%; }
+  .story summary i { position: relative; flex: none; width: 15px; height: 15px; }
+  .story summary i::before, .story summary i::after { content: ""; position: absolute; top: 7px; left: 0; width: 15px; height: 2px; background: currentColor; transition: rotate 0.25s; }
   .story:not([open]) summary i::after { rotate: 90deg; }
-  .story .less, .story[open] .more { display: none; }
-  .story[open] .less { display: inline; }
-  .blurbs { text-align: left; }
+  .blurbs { padding-top: 12px; text-align: left; }
   .blurbs h2 { font-size: 1.5rem; line-height: 1.6; margin-top: 36px; scroll-margin-top: 24px; }
   .blurbs .sign { font-style: italic; }
-  .shut { margin-top: 12px; padding: 10px 0; border: 0; background: none; font: inherit; color: inherit; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+  .shut { margin-top: 12px; padding: 10px 0; border: 0; background: none; font: inherit; color: var(--floss); text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+  @media (max-width: 760px) {
+    .story summary { gap: 16px; }
+    /* after the title, so she looks at the words */
+    .story .mini { order: 1; width: 76px; }
+    .story .label { font-size: min(1.6rem, 6.6vw); }
+  }
 </style>
