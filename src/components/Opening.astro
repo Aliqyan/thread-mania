@@ -1,51 +1,38 @@
 ---
-// Muba beside something she stitched, cut out from the piece itself.
+// The first screen: the lady from The Floral Gown, cut out of the piece, beside the logo,
+// slogan and Muba's story. On phones the words come first and the lady rises from below.
 import { Image } from "astro:assets"
-import Thread from "../Thread.astro"
+import Thread from "./Thread.astro"
 import Story from "./Story.astro"
-import roses from "../../assets/details/roses.webp"
-import iris from "../../assets/details/iris.webp"
-import gown from "../../assets/details/gown.webp"
-import urn from "../../assets/details/urn.webp"
-import profile from "../../assets/profile.webp"
-
-const { art, id } = Astro.props
-const [src, alt] = {
-  roses: [roses, "Pink roses stitched by Muba"],
-  iris: [iris, "Blue irises and red pansies stitched by Muba"],
-  gown: [gown, "A lady in a gown of ribbon flowers, stitched by Muba"],
-  urn: [urn, "An urn overflowing with flowers, stitched by Muba"],
-}[art]
+import gown from "../assets/details/gown.webp"
+import profile from "../assets/profile.webp"
 ---
-<section class:list={["portrait", art]}>
+<section class="opening">
   <div class="words">
     <Thread />
     <h1>Living life one <br />stitch at a time</h1>
     <div class="who">
       <Image class="mini" src={profile} width={319} alt="Muba Tapia, smiling, with a small flower painted on one cheek" loading="eager" />
-      <Story id={id} />
+      <Story />
     </div>
     <a class="down" href="#collection" aria-label="See the needlework"><span></span></a>
   </div>
   <div class="her">
-    <Image class="art" src={src} alt={alt} loading="eager" />
+    <Image class="art" src={gown} alt="A lady in a gown of ribbon flowers, stitched by Muba" loading="eager" fetchpriority="high" />
   </div>
 </section>
 
 <style>
   /* --tall: height of the cut-out */
-  .portrait { --paper: #f5e0d9; --tall: 92svh; display: grid; grid-template-columns: 50vw minmax(0, 1fr); min-height: 100svh; padding: 0 clamp(24px, 7vw, 120px); background: var(--paper); color: #38202a; }
-  .iris { --paper: #f8eed6; --tall: 90svh; }
-  .gown { --paper: #f3e3ea; --tall: min(84svh, 52vw); }
-  .urn { --paper: #e6ebdc; --tall: min(78svh, 38vw); }
+  .opening { --paper: #f3e3ea; --tall: min(84svh, 52vw); display: grid; grid-template-columns: 50vw minmax(0, 1fr); min-height: 100svh; padding: 0 clamp(24px, 7vw, 120px); background: var(--paper); color: #38202a; }
   .words { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: clamp(28px, 5svh, 56px) 0 20px; }
   .words > :global(.thread) { width: clamp(170px, 18vw, 250px); margin: auto 0 clamp(16px, 3svh, 28px); }
-  h1 { max-width: 10em; font-size: clamp(2.3rem, 4.6vw, 4.4rem); }
-  .who { scroll-margin-top: 24px; display: flex; align-items: center; gap: 26px; margin: clamp(14px, 3svh, 28px) 0 auto; }
+  h1 { white-space: nowrap; font-size: clamp(2.2rem, 3.7vw, 3.8rem); line-height: 1.85; }
+  .who { scroll-margin-top: 24px; display: flex; align-items: center; gap: clamp(14px, 2vw, 26px); margin: clamp(14px, 3svh, 28px) 0 auto; }
   .words :global(.story) { max-width: 36em; }
   .who:has(:global([open])) { flex-direction: column; align-items: flex-start; gap: 8px; }
   /* before the link, so she looks at the needlework */
-  .who :global(.mini) { flex: none; width: 112px; border-radius: 50%; }
+  .who :global(.mini) { flex: none; width: clamp(72px, 8.75vw, 112px); border-radius: 50%; }
   .words :global(summary), .words :global(.shut) { color: var(--floss); font-size: 1.15rem; white-space: nowrap; }
   .her { order: -1; position: sticky; top: 0; align-self: start; height: 100svh; display: flex; align-items: center; justify-content: center; padding-right: 7vw; }
   .her :global(.art) { width: auto; max-width: none; height: var(--tall); filter: drop-shadow(0 5px 5px rgb(70 40 40 / 0.22)); }
@@ -55,13 +42,10 @@ const [src, alt] = {
   @keyframes nod { 50% { translate: 0 7px; } }
   /* Phones: words first, then the needlework at full width, running off the bottom of the screen. */
   @media (max-width: 760px) {
-    .portrait { --tall: min(230vw, 125svh); position: relative; display: flex; flex-direction: column; padding: 0; overflow: clip; }
-    .iris { --tall: min(196vw, 110svh); }
-    .gown { --tall: min(148vw, 90svh); }
-    .urn { --tall: min(128vw, 80svh); }
+    .opening { --tall: min(148vw, 90svh); position: relative; display: flex; flex-direction: column; padding: 0; overflow: clip; }
     .words { position: static; padding: 28px 24px 0; }
     .words > :global(.thread) { width: 130px; margin: 0; }
-    h1 { margin-top: 4px; }
+    h1 { margin-top: 4px; font-size: min(9.4vw, 2.6rem); line-height: 1.7; }
     .who { align-self: stretch; justify-content: space-between; gap: 8px; margin: 6px 0 0; }
     /* after the link, so she looks at the words */
     .who :global(.mini) { order: 1; width: min(76px, 19vw); }

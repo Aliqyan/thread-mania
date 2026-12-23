@@ -1,13 +1,12 @@
 ---
 // Her greeting and story, folded away until asked for. It opens in the page, not over it.
-const { id } = Astro.props
 ---
 <details class="story">
   <summary><span class="more">Read more about her story</span><span class="less">Close her story</span><i aria-hidden="true"></i></summary>
   <div class="blurbs">
-      <p>Thank you for taking the time to visit. I present to you my labour of love, a hobby which brings out my creative best and simultaneously helps me relax after a long day at work. Fill your senses with <a href="#collection">highlights of my work</a>, read the <a href={`#${id}`}>juicy bits about how it all started</a> or leave me with a <a href="#comments">word of encouragement</a>.</p>
+      <p>Thank you for taking the time to visit. I present to you my labour of love, a hobby which brings out my creative best and simultaneously helps me relax after a long day at work. Fill your senses with <a href="#collection">highlights of my work</a>, read the <a href="#story">juicy bits about how it all started</a> or leave me with a <a href="#comments">word of encouragement</a>.</p>
       <p class="sign">Enjoy, Muba</p>
-      <h2 id={id}>How it all started</h2>
+      <h2 id="story">How it all started</h2>
 
           <p>
             I was taught the basics of sewing, cross stitch, crochet and knitting in middle school, but
@@ -81,7 +80,7 @@ const { id } = Astro.props
   .story .less, .story[open] .more { display: none; }
   .story[open] .less { display: inline; }
   .blurbs { text-align: left; }
-  .blurbs h2 { font-size: 1.8rem; margin-top: 36px; scroll-margin-top: 24px; }
+  .blurbs h2 { font-size: 1.5rem; line-height: 1.6; margin-top: 36px; scroll-margin-top: 24px; }
   .blurbs .sign { font-style: italic; }
   .shut { margin-top: 12px; padding: 10px 0; border: 0; background: none; font: inherit; color: inherit; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
 </style>
