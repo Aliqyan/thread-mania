@@ -41,11 +41,11 @@ const [src, alt] = {
   .words { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: clamp(28px, 5svh, 56px) 0 20px; }
   .words > :global(.thread) { width: clamp(170px, 18vw, 250px); margin: auto 0 clamp(16px, 3svh, 28px); }
   h1 { max-width: 10em; font-size: clamp(2.3rem, 4.6vw, 4.4rem); }
-  .who { display: flex; align-items: center; gap: 18px; margin: clamp(14px, 3svh, 28px) 0 auto; }
+  .who { display: flex; align-items: center; gap: 26px; margin: clamp(14px, 3svh, 28px) 0 auto; }
   .words :global(.story) { max-width: 36em; }
   .who:has(:global([open])) { align-items: flex-start; }
-  /* mirrored, so she looks towards the words and the art */
-  .who :global(.mini) { flex: none; width: 92px; border-radius: 50%; scale: -1 1; }
+  /* on the right of the link, so she looks towards the words */
+  .who :global(.mini) { flex: none; order: 1; width: 112px; border-radius: 50%; }
   .words :global(summary), .words :global(.shut) { color: var(--floss); font-size: 1.15rem; }
   .her { position: sticky; top: 0; align-self: start; height: 100svh; display: flex; align-items: center; }
   .her :global(.art) { width: auto; max-width: none; height: var(--tall); filter: drop-shadow(0 5px 5px rgb(70 40 40 / 0.22)); }
@@ -59,6 +59,7 @@ const [src, alt] = {
     .urn { --tall: min(38svh, 66vw); }
     .her { order: -1; position: relative; top: auto; align-self: center; height: auto; padding-top: 16px; }
     .words { flex: 1; align-items: center; text-align: center; padding: 20px 0 8px; }
+    .who :global(.mini) { order: 0; width: 92px; }
     .words > :global(.thread) { width: 150px; margin: auto 0 12px; }
     h1 { font-size: 2.3rem; }
     .who, .who:has(:global([open])) { flex-direction: column; align-items: center; gap: 4px; margin: 10px 0 auto; }
