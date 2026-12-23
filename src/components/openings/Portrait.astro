@@ -1,0 +1,50 @@
+---
+// Muba beside the roses she stitched, cut out from "Roses are Red".
+import { Image } from "astro:assets"
+import Thread from "../Thread.astro"
+import Story from "./Story.astro"
+import roses from "../../assets/details/roses.webp"
+import lying from "../../assets/details/roses-lying.webp"
+import profile from "../../assets/profile.webp"
+---
+<section class="portrait">
+  <div class="words">
+    <Thread />
+    <h1>Living life one stitch at a time</h1>
+    <Story id="story-1" />
+    <a class="down" href="#collection" aria-label="See the needlework"><span></span></a>
+  </div>
+  <div class="her">
+    <Image class="roses" src={roses} alt="Pink roses stitched by Muba" loading="eager" />
+    <Image class="face" src={profile} width={319} alt="Muba Tapia, smiling, with a small flower painted on one cheek" loading="eager" />
+    <Image class="lying" src={lying} alt="" loading="eager" />
+  </div>
+</section>
+
+<style>
+  .portrait { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(24px, 5vw, 80px); min-height: 100svh; padding: 0 clamp(24px, 8vw, 130px); background: #f5e0d9; color: #38202a; }
+  .words { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: clamp(28px, 5svh, 56px) 0 20px; }
+  .words > :global(.thread) { width: clamp(170px, 19vw, 260px); margin: auto 0 clamp(16px, 3svh, 28px); }
+  h1 { max-width: 10em; font-size: clamp(2.5rem, 5.2vw, 4.6rem); }
+  .words :global(.story) { max-width: 36em; margin: clamp(14px, 3svh, 28px) 0 auto; }
+  .words :global(summary), .words :global(.shut) { color: var(--floss); font-size: 1.15rem; }
+  .her { position: sticky; top: 0; align-self: start; height: 100svh; display: flex; align-items: center; padding-left: clamp(90px, 13vw, 190px); }
+  .her :global(.roses) { width: auto; height: 92svh; filter: drop-shadow(0 5px 5px rgb(90 40 40 / 0.22)); }
+  .her :global(.face) { position: absolute; left: 0; bottom: 15svh; width: clamp(180px, 19vw, 260px); border-radius: 4px; box-shadow: 0 16px 28px -12px rgb(70 30 30 / 0.55); }
+  .her :global(.lying) { display: none; }
+  .down { display: grid; place-items: center; width: 52px; height: 52px; color: var(--floss); }
+  .down span { margin-top: -8px; width: 18px; height: 18px; border: solid; border-width: 0 2px 2px 0; rotate: 45deg; }
+  @media (prefers-reduced-motion: no-preference) { .down span { animation: nod 2.4s ease-in-out infinite; } }
+  @keyframes nod { 50% { translate: 0 7px; } }
+  @media (max-width: 760px) {
+    .portrait { display: flex; flex-direction: column; gap: 0; padding: 0 var(--gutter); }
+    .her { order: -1; position: relative; top: auto; align-self: stretch; height: 41svh; padding: 0; justify-content: center; align-items: flex-end; margin: 0 calc(-1 * var(--gutter)); overflow-x: clip; }
+    .her :global(.roses) { display: none; }
+    .her :global(.lying) { display: block; position: absolute; top: 14px; left: 50%; translate: -50% 0; max-width: none; width: 122%; filter: drop-shadow(0 4px 4px rgb(90 40 40 / 0.22)); }
+    .her :global(.face) { position: relative; left: auto; bottom: auto; width: min(48vw, 27svh); }
+    .words { flex: 1; align-items: center; text-align: center; padding-top: 20px; }
+    .words > :global(.thread) { width: 130px; margin: 0 0 12px; }
+    h1 { font-size: 2.2rem; }
+    .words :global(.story) { margin: 8px 0 auto; }
+  }
+</style>

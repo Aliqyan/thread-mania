@@ -1,18 +1,16 @@
 ---
 import Design from "../../layouts/Design.astro"
-import RunningThread from "../../components/openings/RunningThread.astro"
-import FirstFrame from "../../components/openings/FirstFrame.astro"
-import BigSlogan from "../../components/openings/BigSlogan.astro"
+import Portrait from "../../components/openings/Portrait.astro"
+import Roses from "../../components/openings/Roses.astro"
 import "@fontsource/playfair-display"
 import "@fontsource/lora"
 import "@fontsource/lora/400-italic.css"
 ---
 <Design name="Openings">
-  <div class="trial" data-n="1"><RunningThread /></div>
-  <div class="trial" data-n="2" hidden><FirstFrame /></div>
-  <div class="trial" data-n="3" hidden><BigSlogan /></div>
+  <div class="trial" data-n="1"><Portrait /></div>
+  <div class="trial" data-n="2" hidden><Roses /></div>
   <div class="switch" role="group" aria-label="Design">
-    <button type="button" aria-pressed="true">1</button><button type="button" aria-pressed="false">2</button><button type="button" aria-pressed="false">3</button>
+    <button type="button" aria-pressed="true">1</button><button type="button" aria-pressed="false">2</button>
   </div>
 </Design>
 
