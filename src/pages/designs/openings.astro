@@ -1,9 +1,10 @@
 ---
 import Design from "../../layouts/Design.astro"
 import Portrait from "../../components/openings/Portrait.astro"
-import "@fontsource/playfair-display"
-import "@fontsource/lora"
-import "@fontsource/lora/400-italic.css"
+import "@fontsource-variable/fraunces"
+import "@fontsource-variable/figtree"
+import "@fontsource-variable/caveat"
+import "@fontsource-variable/quicksand"
 ---
 <Design name="Openings">
   <div class="trial" data-n="1"><Portrait art="roses" id="story-1" /></div>
@@ -14,8 +15,8 @@ import "@fontsource/lora/400-italic.css"
     <span>Art</span><div role="group" aria-label="Art">
       <button type="button" data-n="1">1</button><button type="button" data-n="2">2</button><button type="button" data-n="3">3</button><button type="button" data-n="4">4</button>
     </div>
-    <span>Side</span><div role="group" aria-label="Side the art is on">
-      <button type="button" data-s="left">L</button><button type="button" data-s="right">R</button>
+    <span>Font</span><div role="group" aria-label="Font">
+      <button type="button" data-f="A">A</button><button type="button" data-f="B">B</button><button type="button" data-f="C">C</button>
     </div>
   </div>
 </Design>
@@ -24,20 +25,26 @@ import "@fontsource/lora/400-italic.css"
   // Only for comparing trial designs; this does not ship.
   const root = document.documentElement
   const buttons = [...document.querySelectorAll<HTMLButtonElement>(".switch button")]
-  const show = (n: string, side: string) => {
+  const show = (n: string, font: string) => {
     root.dataset.opening = n
-    root.dataset.side = side
+    root.dataset.font = font
     document.querySelectorAll<HTMLElement>(".trial").forEach(trial => (trial.hidden = trial.dataset.n !== n))
-    buttons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.n === n || b.dataset.s === side)))
+    buttons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.n === n || b.dataset.f === font)))
     scrollTo({ top: 0, behavior: "instant" })
   }
-  buttons.forEach(b => b.addEventListener("click", () => show(b.dataset.n ?? root.dataset.opening!, b.dataset.s ?? root.dataset.side!)))
-  show("1", "left")
+  buttons.forEach(b => b.addEventListener("click", () => show(b.dataset.n ?? root.dataset.opening!, b.dataset.f ?? root.dataset.font!)))
+  show("3", "A")
 </script>
 
 <style is:global>
-  html:root { --display: "Playfair Display", Georgia, serif; }
-  html body, html .pswp { font-family: "Lora", Georgia, serif; }
+  html:root { --display: "Caveat Variable", cursive; --body: "Figtree Variable", system-ui, sans-serif; }
+  html[data-font="B"] { --display: "Quicksand Variable", system-ui, sans-serif; }
+  html[data-font="C"] { --display: "Fraunces Variable", Georgia, serif; }
+  html body, html .pswp { font-family: var(--body); }
+  .portrait h1, .blurbs h2 { font-family: var(--display); }
+  [data-font="A"] .portrait h1 { font-weight: 600; font-size: clamp(3.4rem, 6.4vw, 6.2rem); line-height: 0.95; }
+  [data-font="B"] .portrait h1 { font-weight: 500; letter-spacing: -0.02em; }
+  [data-font="C"] .portrait h1 { font-weight: 400; }
   #collection { padding-top: 56px; }
   #collection .head { display: none; }
   .switch { position: fixed; bottom: 12px; right: 12px; z-index: 20; display: flex; align-items: center; gap: 6px; padding: 3px 3px 3px 10px; color: #cfc8d1; background: #27212a; border-radius: 6px; font: 14px/1 system-ui, sans-serif; }

@@ -34,7 +34,7 @@ const [src, alt] = {
 
 <style>
   /* --tall: height of the cut-out */
-  .portrait { --paper: #f5e0d9; --tall: 92svh; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(20px, 3vw, 56px); min-height: 100svh; padding: 0 clamp(24px, 7vw, 120px); background: var(--paper); color: #38202a; }
+  .portrait { --paper: #f5e0d9; --tall: 92svh; display: grid; grid-template-columns: 50vw minmax(0, 1fr); min-height: 100svh; padding: 0 clamp(24px, 7vw, 120px); background: var(--paper); color: #38202a; }
   .iris { --paper: #f8eed6; --tall: 90svh; }
   .gown { --paper: #f3e3ea; --tall: min(84svh, 52vw); }
   .urn { --paper: #e6ebdc; --tall: min(78svh, 38vw); }
@@ -43,35 +43,32 @@ const [src, alt] = {
   h1 { max-width: 10em; font-size: clamp(2.3rem, 4.6vw, 4.4rem); }
   .who { scroll-margin-top: 24px; display: flex; align-items: center; gap: 26px; margin: clamp(14px, 3svh, 28px) 0 auto; }
   .words :global(.story) { max-width: 36em; }
-  .who:has(:global([open])) { align-items: flex-start; }
-  /* on the right of the link, so she looks towards the words */
-  .who :global(.mini) { flex: none; order: 1; width: 112px; border-radius: 50%; }
+  .who:has(:global([open])) { flex-direction: column; align-items: flex-start; gap: 8px; }
+  /* before the link, so she looks at the needlework */
+  .who :global(.mini) { flex: none; width: 112px; border-radius: 50%; }
   .words :global(summary), .words :global(.shut) { color: var(--floss); font-size: 1.15rem; }
-  .her { position: sticky; top: 0; align-self: start; height: 100svh; display: flex; align-items: center; }
+  .her { order: -1; position: sticky; top: 0; align-self: start; height: 100svh; display: flex; align-items: center; justify-content: center; padding-right: 7vw; }
   .her :global(.art) { width: auto; max-width: none; height: var(--tall); filter: drop-shadow(0 5px 5px rgb(70 40 40 / 0.22)); }
   .down { display: grid; place-items: center; width: 52px; height: 52px; color: var(--floss); }
   .down span { margin-top: -8px; width: 18px; height: 18px; border: solid; border-width: 0 2px 2px 0; rotate: 45deg; }
   @media (prefers-reduced-motion: no-preference) { .down span { animation: nod 2.4s ease-in-out infinite; } }
   @keyframes nod { 50% { translate: 0 7px; } }
+  /* Phones: the needlework runs off the top and right edges, the logo sits in the space beside it. */
   @media (max-width: 760px) {
-    .portrait { --tall: 45svh; display: flex; flex-direction: column; gap: 0; padding: 0 var(--gutter); }
-    .gown { --tall: min(43svh, 82vw); }
-    .urn { --tall: min(38svh, 66vw); }
-    .her { order: -1; position: relative; top: auto; align-self: center; height: auto; padding-top: 16px; }
-    .words { flex: 1; align-items: center; text-align: center; padding: 20px 0 8px; }
-    .who :global(.mini) { order: 0; width: 92px; }
-    .words > :global(.thread) { width: 150px; margin: auto 0 12px; }
-    h1 { font-size: 2.3rem; }
-    .who, .who:has(:global([open])) { flex-direction: column; align-items: center; gap: 4px; margin: 10px 0 auto; }
-  }
-</style>
-
-<style is:global>
-  /* Trial: needlework on the left, words on the right; her photo leads the link, so she looks at the art. */
-  @media (min-width: 761px) {
-    [data-side="left"] .portrait { grid-template-columns: 50vw minmax(0, 1fr); gap: 0; }
-    [data-side="left"] .portrait .her { order: -1; justify-content: center; padding-right: 7vw; }
-    [data-side="left"] .portrait .who .mini { order: 0; }
-    [data-side="left"] .portrait .who:has([open]) { flex-direction: column; gap: 8px; }
+    .portrait { --tall: 66svh; --up: -7svh; --off: -3vw; position: relative; display: flex; flex-direction: column; padding: 0 24px; overflow: clip; }
+    .iris { --tall: 62svh; --up: -4svh; --off: -12vw; }
+    .gown { --tall: min(55svh, 128vw); --up: 14px; --off: -17vw; }
+    .urn { --tall: min(50svh, 100vw); --up: 14px; --off: -26vw; }
+    .her { position: static; height: 55svh; padding: 0; flex: none; }
+    .her :global(.art) { position: absolute; top: var(--up); right: var(--off); }
+    .words { flex: 1; position: static; padding: 20px 0 8px; }
+    .words > :global(.thread) { position: absolute; top: 28px; left: 24px; width: 136px; margin: 0; }
+    h1 { margin-top: auto; font-size: min(12vw, 3.2rem); }
+    .who { align-self: stretch; justify-content: space-between; gap: 8px; margin: 12px 0 auto; }
+    /* after the link, so she looks at the words */
+    .who :global(.mini) { order: 1; width: 84px; }
+    .words :global(summary) { white-space: nowrap; font-size: 1.1rem; }
+    .who:has(:global([open])) :global(.mini) { order: 0; }
+    .down { margin-left: -17px; }
   }
 </style>
